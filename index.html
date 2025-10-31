@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Simple Recipes - Merged Site</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ---------------------------------------------------------------------- */
+    /* MERGED CSS: style.css (Main Site Styles) */
+    /* ---------------------------------------------------------------------- */
+    :root{
+      --bg: #fff7f0;
+      --accent: #bfa78a;
+      --dark: #5a3f2b;
+      --muted: #8f7b6a;
+      --card:#fff;
+    }
+
+    *{box-sizing:border-box}
+    body{font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:var(--dark); margin:0;}
+
+    /* Navigation */
+    .navbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:linear-gradient(180deg, rgba(191,167,138,0.06), rgba(191,167,138,0.02));border-bottom:1px solid rgba(90,63,43,0.06);position:sticky;top:0;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand svg{width:56px;height:56px}
+    .brand h1{margin:0;font-size:20px;letter-spacing:0.4px}
+    .nav-links a{margin-left:10px;padding:8px 12px;background:#fff;border-radius:12px;text-decoration:none;color:var(--dark);font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,0.03)}
+    .nav-links a:hover{background:var(--accent);color:#fff}
+
+    /* Common Layouts */
+    .container{max-width:1100px;margin:20px auto;padding:0 16px}
+    h2{font-size:26px;font-weight:700;margin:0 0 10px 0}
+    h3{font-size:18px;font-weight:700;margin:0}
+    h4{font-size:16px;font-weight:700;margin:0 0 8px 0}
+    p{margin-bottom:8px;font-size:14px}
+    label{display:block;margin-top:10px;margin-bottom:4px;font-weight:600;font-size:14px}
+    input, textarea{width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(90,63,43,0.08);background:#fff}
+    .btn{padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,0.03)}
+
+    /* Home Page Hero & Search */
+    .hero{border-radius:12px;padding:36px;text-align:center;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,252,248,0.9));box-shadow:0 6px 18px rgba(90,63,43,0.03) inset}
+    .search-bar{display:flex;gap:8px;max-width:720px;margin:16px auto}
+    .search-bar input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(90,63,43,0.08)}
+    .search-bar button{padding:12px 14px;border-radius:12px;border:none;background:var(--dark);color:#fff;font-weight:700}
+
+    /* Grid & Cards */
+    .grid{display:grid;gap:18px}
+    .grid-responsive{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(90,63,43,0.06);text-align:left;box-shadow:0 4px 10px rgba(90,63,43,0.04);transition:transform 0.2s}
+    .card:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(90,63,43,0.08)}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+
+    /* Forms */
+    .form-box{background:var(--card);padding:20px;border-radius:12px;border:1px solid rgba(90,63,43,0.06);box-shadow:0 4px 10px rgba(90,63,43,0.04)}
+
+    /* Footer */
+    .footer{text-align:center;padding:24px 0;margin-top:24px;border-top:1px solid rgba(90,63,43,0.06);color:var(--muted);font-size:14px}
+
+    /* Cart Page Specific Style (from cart.html) */
+    .fav-list .card{display:flex;gap:12px;align-items:center}
+    
+    /* Carousel Style (from index.html) */
+    #carouselExampleControls {
+      max-width: 900px;     
+      margin: auto;          
+    }
+    .carousel-item img {
+      height: 300px;         
+      object-fit: cover;  
+    }
+    .carousel-control-prev, .carousel-control-next {
+      width: 5%;
+    }
+    
+    /* ---------------------------------------------------------------------- */
+    /* MERGED CSS: admine-panel.html Styles (Encapsulated for Admin Page) */
+    /* ---------------------------------------------------------------------- */
+    
+    /* Admin Root Variables */
+    .admin-active {
+      --bg:#f7f5f2;
+      --panel:#efe7df;
+      --brown-900:#3b2f2a;
+      --brown-800:#5a453f;
+      --brown-700:#846554;
+      --accent:#a67c52;
+      --muted:#7d6b61;
+      --success:#3a8a4f;
+      --danger:#c94a3f;
+      --glass: rgba(59,47,42,0.06);
+      --shadow: 0 6px 18px rgba(59,47,42,0.08);
+      --radius:12px;
+    }
+    
+    /* Admin Body/Layout */
+    body.admin-active{
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0;
+      background: linear-gradient(180deg,var(--bg),#f2eee9 60%);
+      color:var(--brown-900);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+      display:flex;
+      gap:24px;
+      padding:24px;
+      /* Override main site's body rules */
+      font-size: initial; 
+      line-height: initial;
+    }
+
+    /* Admin Layout Components (Directly from admine-panel.html) */
+    .admin-active .sidebar{
+      width:260px;
+      min-width:200px;
+      background:var(--panel);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      height:calc(100vh - 48px);
+      position:sticky;
+      top:24px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .admin-active .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding-bottom:6px;
+      border-bottom:1px solid rgba(59,47,42,0.06);
+    }
+    .admin-active .logo{
+      width:46px;
+      height:46px;
+      background:linear-gradient(135deg,var(--brown-800),var(--brown-700));
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    }
+    .admin-active .brand h1{font-size:16px;margin:0}
+    .admin-active .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .admin-active nav{display:flex;flex-direction:column;gap:6px;padding-top:8px}
+    .admin-active .nav-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px;
+      border-radius:10px;
+      color:var(--brown-900);
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .admin-active .nav-item:hover{background:var(--glass)}
+    .admin-active .nav-item.active{background:linear-gradient(90deg, rgba(166,124,82,0.12), rgba(130,92,60,0.08)); color:var(--brown-900)}
+    .admin-active .sidebar-footer{
+      margin-top:auto;
+      font-size:13px;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(59,47,42,0.06);
+      padding-top:12px;
+    }
+    
+    /* Admin Main Content */
+    .admin-active .main{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+      padding-bottom:40px; /* space for footer */
+    }
+    .admin-active .header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .admin-active .header h2{font-size:24px;margin:0;font-weight:700}
+    .admin-active .header .btn{
+      padding:10px 14px;
+      border-radius:10px;
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* Admin Dashboard Grid */
+    .admin-active .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:24px;
+      margin-top:18px;
+    }
+
+    /* Admin Card & Form Overrides */
+    .admin-active .card{
+      background:var(--panel);
+      padding:16px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:none;
+      text-align:left;
+      /* Override main site card: */
+      transition:none;
+      transform:none;
+    }
+    .admin-active .card:hover{
+      transform:none;
+      box-shadow:var(--shadow);
+    }
+    .admin-active h3{font-size:16px;margin-bottom:12px}
+    .admin-active input, .admin-active select{
+      padding:10px 14px;
+      border-radius:8px;
+      border:1px solid rgba(59,47,42,0.12);
+      background:#fff;
+      font-size:14px;
+    }
+    .admin-active button.btn{
+      padding:10px 14px;
+      border-radius:8px;
+      background:var(--brown-800);
+      color:#fff;
+      border:none;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .admin-active .stat-card h4{font-size:32px;margin:0 0 6px 0;font-weight:700}
+    .admin-active .stat-card p{margin:0;color:var(--muted)}
+    .admin-active .admin-footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+    }
+    
+  </style>
+</head>
+
+<body>
+  
+  <nav class="navbar" id="main-nav">
+    <div class="brand">
+      <img src="images/logo.svg" alt="logo" style="width:56px;height:56px;border-radius:8px"/>
+      <div>
+        <h1>Simple Recipes</h1>
+        <div style="font-size:12px;color:var(--muted)">Cozy kitchen • quick & easy</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home-page')">Home</a>
+      <a href="#" onclick="showPage('recipes-page')">Recipes</a>
+      <a href="#" onclick="showPage('tips-page')">Tips</a>
+      <a href="#" onclick="showPage('cart-page')">Favorites <span id="cart-count" style="background:var(--accent);color:#fff;padding:2px 6px;border-radius:10px;margin-left:6px">0</span></a>
+      <a href="#" onclick="showPage('contact-page')">Contact</a>
+      <a href="#" onclick="showPage('about-page')">About</a>
+      <a href="#" onclick="showPage('admin-page')">Admine panel</a>
+    </div>
+  </nav>
+
+  <div id="main-site-content">
+
+    <section id="home-page" class="page-content active">
+
+      <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img class="d-block w-100" src="1c.png" alt="First slide">
+          </div>
+          <div class="carousel-item">
+            <img class="d-block w-100" src="2c.png" alt="Second slide">
+          </div>
+          <div class="carousel-item">
+            <img class="d-block w-100" src="3c.png" alt="Third slide">
+          </div>
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+      <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+          ...
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+      </div>
+      <main class="container">
+        <section class="hero">
+          <h2 style="font-size:30px;margin-bottom:6px">Cozy, simple recipes — made for everyday cooks</h2>
+          <p style="color:var(--muted);margin-bottom:12px">Minimal ingredients • Step-by-step photos • Quick prep</p>
+          <div class="search-bar">
+            <input id="search" placeholder="Search recipes (e.g., pasta, quick breakfast)">
+            <button onclick="document.getElementById('search').focus()">Search</button>
+          </div>
+
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+            <button class="subscribe-btn btn" style="background:var(--dark);color:#fff;border:none">Subscribe</button>
+            <a href="#" onclick="showPage('recipes-page')" class="btn" style="background:var(--accent);color:#fff;border:none">Browse all recipes</a>
+          </div>
+        </section>
+
+        <section style="margin-top:24px">
+          <h3>Featured Recipes</h3>
+          <div class="grid grid-responsive" style="margin-top:12px">
+            <div class="card" data-recipe-id="r1">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" alt="Fluffy Buttermilk Pancakes">
+                <h3>Fluffy Buttermilk Pancakes</h3>
+                <p>20 min • 2</p>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="view-recipe btn" data-id="r1" style="background:var(--dark);color:#fff;border:none">View</button>
+                  <button class="add-cart btn" data-id="r1" data-title="Fluffy Buttermilk Pancakes" style="background:var(--accent);color:#fff;border:none">Add to Cart</button>
+                </div>
+              </div><div class="card" data-recipe-id="r2">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80" alt="Avocado Toast with Cherry Tomatoes">
+                <h3>Avocado Toast with Cherry Tomatoes</h3>
+                <p>10 min • 1</p>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="view-recipe btn" data-id="r2" style="background:var(--dark);color:#fff;border:none">View</button>
+                  <button class="add-cart btn" data-id="r2" data-title="Avocado Toast with Cherry Tomatoes" style="background:var(--accent);color:#fff;border:none">Add to Cart</button>
+                </div>
+              </div><div class="card" data-recipe-id="r3">
+                <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=1200&q=80" alt="Honey Banana Oatmeal">
+                <h3>Honey Banana Oatmeal</h3>
+                <p>8 min • 1</p>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="view-recipe btn" data-id="r3" style="background:var(--dark);color:#fff;border:none">View</button>
+                  <button class="add-cart btn" data-id="r3" data-title="Honey Banana Oatmeal" style="background:var(--accent);color:#fff;border:none">Add to Cart</button>
+                </div>
+              </div><div class="card" data-recipe-id="r4">
+                <img src="quinoa-salad.png"Simple Quinoa Salad">
+                <h3>Simple Quinoa Salad</h3>
+                <p>25 min • 4</p>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="view-recipe btn" data-id="r4" style="background:var(--dark);color:#fff;border:none">View</button>
+                  <button class="add-cart btn" data-id="r4" data-title="Simple Quinoa Salad" style="background:var(--accent);color:#fff;border:none">Add to Cart</button>
+                </div>
+              </div>
+          </div>
+        </section>
+      </main>
+    </section>
+    
+    <section id="recipes-page" class="page-content" style="display:none;">
+      <main class="container">
+        <h2 style="margin-top:18px">All Recipes</h2>
+        <div id="recipes-grid" class="grid grid-responsive" style="margin-top:12px">
+        </div>
+      </main>
+    </section>
+
+    <section id="tips-page" class="page-content" style="display:none;">
+      <main class="container">
+        <h2 style="margin-top:18px">Cooking Tips & Tricks</h2>
+
+        <section style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:300px">
+            <div class="card"><h4>Meal Prep</h4><p>Spend 30 minutes on Sunday chopping veggies and batch-cooking grains to speed up weeknight dinners.</p></div>
+            <div class="card" style="margin-top:12px"><h4>Seasoning Layers</h4><p>Season at different stages — during cooking and at the end — for better depth of flavor.</p></div>
+            <div class="card" style="margin-top:12px"><h4>Knife Skills</h4><p>Keep your knives sharp and use a stable cutting board — it saves time and keeps you safe.</p></div>
+            <div class="card" style="margin-top:12px"><h4>Substitutions</h4><p>Swap dairy with plant milks in many recipes, and use Greek yogurt as a creamy substitute.</p></div>
+            <div class="card" style="margin-top:12px"><h4>Leftover Hacks</h4><p>Turn roast veggies into soup, or leftover rice into fried rice for instant meals.</p></div>
+          </div>
+
+          <aside style="width:360px; min-width:260px;">
+            <div class="card">
+              <h4>Watch: Basic Knife Skills</h4>
+              <div style="height:200px; background:#fff; border-radius:8px; overflow:hidden;">
+                <iframe 
+                  width="100%" 
+                  height="200" 
+                  src="https://www.youtube.com/embed/G-Fg7l7G1zw"
+                  title="Basic Knife Skills"
+                  frameborder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+          </aside>
+          
+        </section>
+      </main>
+    </section>
+
+    <section id="cart-page" class="page-content" style="display:none;">
+      <main class="container">
+        <h2 style="margin-top:18px">Your Cart & Favorites</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:320px">
+            <h4>Cart Items</h4>
+            <div id="cart-items" style="display:flex;flex-direction:column;gap:12px">
+              </div>
+            
+            <h4 style="margin-top:18px">Favorites (Saved Recipes)</h4>
+            <div id="fav-items" class="fav-list" style="display:flex;flex-direction:column;gap:12px">
+              </div>
+
+          </div>
+          <aside style="width:340px;min-width:260px">
+            <div class="form-box">
+              <h4>Checkout (Placeholder)</h4>
+              <form id="checkout-form">
+                <label>Name</label><input id="checkout-name" placeholder="Your name" required>
+                <label>Address</label><input id="checkout-address" placeholder="Shipping address" required>
+                <label>Phone</label><input id="checkout-phone" placeholder="+91" required>
+                <button type="submit" id="place-order" style="margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--dark);color:#fff;border:none">Place Order</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </section>
+
+    <section id="contact-page" class="page-content" style="display:none;">
+      <main class="container">
+        <h2 style="margin-top:18px">Contact Us</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:300px">
+            <div class="form-box">
+              <h4>Send a message</h4>
+              <form id="contact-form">
+                <label>Name</label><input id="contact-name" placeholder="Your name">
+                <label>Email</label><input id="contact-email" placeholder="you@example.com">
+                <label>Message</label><textarea id="contact-message" rows="6" placeholder="Write your message"></textarea>
+                <button type="button" id="contact-send" style="margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;border:none">Send Message</button>
+              </form>
+            </div>
+          </div>
+          <aside style="width:340px;min-width:260px">
+            <div class="card"><h4>Contact Details</h4><p>Phone: +91 90000 00000<br>Email: hello@simplerecipes.example</p></div>
+            <div class="card" style="margin-top:12px;">
+              <h4>Location</h4>
+              <div style="height:180px; background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                [Map Placeholder]
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </section>
+
+    <section id="about-page" class="page-content" style="display:none;">
+      <main class="container">
+        <h2 style="margin-top:18px">About Simple Recipes</h2>
+        <div class="card" style="margin-top:12px">
+          <h4>Our mission</h4>
+          <p>We make home cooking accessible: quick, minimal-ingredient recipes with clear photos and easy steps.</p>
+          <p>We believe cooking should be joyful, not stressful — our recipes are designed for beginners and busy cooks.</p>
+        </div>
+
+        <section style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+          <div class="card" style="flex:1;min-width:220px"><h4>Team</h4><p>Small passionate team crafting simple recipes.</p></div>
+          <div class="card" style="width:320px;min-width:220px"><h4>Join Newsletter</h4><p>Get seasonal menus and tips.</p><button class="subscribe-btn btn" style="background:var(--accent);color:#fff;border:none;margin-top:10px">Subscribe Now</button></div>
+        </section>
+      </main>
+    </section>
+
+    <footer class="footer"><div class="container">©️ 2025 Simple Recipes · Cozy kitchen cooking for everyone</div></footer>
+
+  </div> <div id="admin-page" class="page-content" style="display:none;">
+
+      <div class="sidebar">
+        <div class="brand">
+          <div class="logo">B</div>
+          <div><h1>BrunoKit</h1><p>Admin Dashboard</p></div>
+        </div>
+
+        <nav>
+          <div class="nav-item active">Dashboard</div>
+          <div class="nav-item">Users</div>
+          <div class="nav-item">Products</div>
+          <div class="nav-item">Analytics</div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>&copy; <span id="year">2024</span> BrunoKit</p>
+          <p>Version 1.0</p>
+        </div>
+      </div>
+      
+      <div class="main">
+        <div class="header">
+          <h2>Dashboard</h2>
+          <button id="toggleBtn" class="btn">Toggle Sidebar (Placeholder)</button>
+        </div>
+
+        <section class="grid">
+          <div class="card stat-card">
+            <h4>1,234</h4>
+            <p>Total Recipes</p>
+          </div>
+          <div class="card stat-card">
+            <h4>9,876</h4>
+            <p>Monthly Visits</p>
+          </div>
+          <div class="card stat-card">
+            <h4>4.5K</h4>
+            <p>New Subscribers</p>
+          </div>
+        </section>
+
+        <section class="grid" style="grid-template-columns:3fr 2fr">
+          <div class="card">
+            <h3>Recent Sales</h3>
+            <div style="height:200px; background:#fff; border-radius:8px; margin-top:10px; display:grid; place-items:center; color:var(--muted)">
+              [Chart Placeholder]
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quick Actions</h3>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+              <button class="btn" style="background:var(--success)">Add New Recipe</button>
+              <button class="btn" style="background:linear-gradient(90deg, #6b4d42, #c79c7a)">Export CSV</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid" style="grid-template-columns:2fr 1fr">
+          <div class="card">
+            <h3>Latest Comments</h3>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:12px;font-size:14px">
+              <div style="border-bottom:1px solid var(--glass);padding-bottom:10px"><strong>User A</strong>: Great recipe, easy to follow!</div>
+              <div><strong>User B</strong>: Missing ingredient list?</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Site Settings</h3>
+            <div style="margin-top:10px">
+              <label style="display:block;margin-bottom:6px;font-weight:600">Store name</label>
+              <input placeholder="My Brown Store" style="width:100%; margin-bottom:10px;">
+              <label style="display:block;margin-bottom:6px;font-weight:600">Currency</label>
+              <select style="width:100%;margin-bottom:10px;">
+                <option>INR</option>
+                <option>USD</option>
+              </select>
+              <button class="btn" style="width:100%">Save</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="admin-footer">
+          Crafted with ♥️ — BrunoKit Admin
+        </footer>
+      </div>
+
+  </div> <div class="modal fade" id="recipeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modal-image" src="" alt="" style="width:100%;height:280px;object-fit:cover;border-radius:8px"/>
+          <div style="display:flex;gap:12px;margin-top:10px">
+            <div><strong>Time:</strong> <span id="modal-time"></span></div>
+            <div><strong>Serves:</strong> <span id="modal-serves"></span></div>
+          </div>
+          <h6 style="margin-top:10px">Ingredients</h6>
+          <ul id="modal-ingredients"></ul>
+          <h6>Steps</h6>
+          <div id="modal-steps"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="add-fav btn" data-id="" onclick="alert('Saved to favorites (placeholder)')">Save</button>
+          <button class="btn" data-bs-dismiss="modal" style="background:var(--accent);color:#fff;border:none">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ----------------------------------------------------------------------
+    // 1. GLOBAL RECIPE DATA (from recipes.js)
+    // ----------------------------------------------------------------------
+    const recipes = [
+      {
+        "id": "r1",
+        "title": "Fluffy Buttermilk Pancakes",
+        "time": "20 min",
+        "serves": "2",
+        "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80",
+        "ingredients": ["1 cup flour", "1 tbsp sugar", "1 tsp baking powder", "1 cup buttermilk", "1 egg"],
+        "steps": ["Mix dry ingredients.", "Whisk wet ingredients and combine.", "Cook on a hot griddle until golden."]
+      },
+      {
+        "id": "r2",
+        "title": "Avocado Toast with Cherry Tomatoes",
+        "time": "10 min",
+        "serves": "1",
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80",
+        "ingredients": ["2 slices bread", "1 ripe avocado", "Cherry tomatoes", "Salt & pepper", "Lemon juice"],
+        "steps": ["Toast bread.", "Mash avocado with lemon and season.", "Top with tomatoes and serve."]
+      },
+      {
+        "id": "r3",
+        "title": "Honey Banana Oatmeal",
+        "time": "8 min",
+        "serves": "1",
+        "image": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=1200&q=80",
+        "ingredients": ["1/2 cup oats", "1 banana", "1 cup milk", "1 tbsp honey"],
+        "steps": ["Cook oats with milk.", "Stir in sliced banana and honey.", "Serve warm."]
+      },
+      {
+        "id": "r4",
+        "title": "Simple Quinoa Salad",
+        "time": "25 min",
+        "serves": "4",
+        "image": "quinoa-salad.png",
+        "ingredients": ["1 cup quinoa", "1 cucumber", "Cherry tomatoes", "Feta cheese", "Olive oil"],
+        "steps": ["Cook quinoa.", "Chop veggies and mix with quinoa.", "Drizzle olive oil and add feta."]
+      },
+      {
+        "id": "r5",
+        "title": "Creamy Garlic Pasta",
+        "time": "25 min",
+        "serves": "2",
+        "image": "pasta.png",
+        "ingredients": ["200g pasta", "2 cloves garlic", "1/2 cup cream", "Parmesan", "Parsley"],
+        "steps": ["Cook pasta.", "Make garlic cream sauce.", "Toss pasta with sauce and serve."]
+      },
+      {
+        "id": "r6",
+        "title": "Lentil Soup (Quick)",
+        "time": "30 min",
+        "serves": "4",
+        "image": "lentilsoup.png",
+        "ingredients": ["1 cup lentils", "1 carrot", "1 celery stalk", "4 cups broth"],
+        "steps": ["Sauté vegetables.", "Add lentils and broth, simmer for 25 min.", "Season and serve."]
+      },
+      {
+        "id": "r7",
+        "title": "One-Pan Lemon Chicken",
+        "time": "45 min",
+        "serves": "3",
+        "image": "chicken.png",
+        "ingredients": ["2 chicken breasts", "1 lemon", "Potatoes", "Asparagus", "Olive oil"],
+        "steps": ["Chop veggies, toss with oil and seasonings.", "Bake chicken and veggies on a sheet pan for 30 min."]
+      },
+      {
+        "id": "r8",
+        "title": "Grilled Cheese Sandwich",
+        "time": "8 min",
+        "serves": "1",
+        "image": "1.png",
+        "ingredients": ["2 bread slices", "Cheddar cheese", "Butter"],
+        "steps": ["Butter bread, add cheese.", "Grill until golden and cheese melts."]
+      },
+      {
+        "id": "r9",
+        "title": "Chocolate Brownies",
+        "time": "40 min",
+        "serves": "8",
+        "image": "browine.png",
+        "ingredients": ["1/2 cup butter", "1 cup sugar", "2 eggs", "1/2 cup cocoa", "1/2 cup flour"],
+        "steps": ["Melt butter, mix in sugar and eggs.", "Fold in dry ingredients.", "Bake at 180°C for 25-30 min."]
+      },
+      {
+        "id": "r10",
+        "title": "Berry Pancake Stack",
+        "time": "20 min",
+        "serves": "2",
+        "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1200&q=80",
+        "ingredients": ["Pancake batter", "Mixed berries", "Maple syrup"],
+        "steps": ["Cook pancakes.", "Layer with berries and syrup.", "Serve warm."]
+      },
+      {
+        "id": "r11",
+        "title": "Chickpea Snack Bites",
+        "time": "18 min",
+        "serves": "4",
+        "image": "chickpea.PNG",
+        "ingredients": ["Chickpeas", "Spices", "Breadcrumbs"],
+        "steps": ["Mash chickpeas, mix with spices and crumbs.", "Roll into balls and bake until crisp."]
+      }
+    ];
+
+    // ----------------------------------------------------------------------
+    // 2. SINGLE PAGE APPLICATION (SPA) ROUTING
+    // ----------------------------------------------------------------------
+
+    // Function to show the selected page and hide others
+    function showPage(pageId) {
+      const pages = document.querySelectorAll('.page-content');
+      const nav = document.getElementById('main-nav');
+      const body = document.body;
+
+      // Hide all pages
+      pages.forEach(page => {
+        page.style.display = 'none';
+      });
+
+      // Show the requested page
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.style.display = 'block';
+      }
+
+      // Handle Admin Page special case (full-page layout switch)
+      if (pageId === 'admin-page') {
+        body.classList.add('admin-active');
+        nav.style.display = 'none';
+      } else {
+        body.classList.remove('admin-active');
+        nav.style.display = 'flex';
+      }
+
+      // Run page-specific initialization
+      if (pageId === 'recipes-page') {
+        renderAllRecipes();
+      }
+      if (pageId === 'cart-page') {
+        renderCart();
+        renderFavs();
+      }
+      
+      // Update browser history (optional but good practice)
+      history.pushState({page: pageId}, '', `#${pageId.replace('-page', '')}`);
+    }
+
+
+    // ----------------------------------------------------------------------
+    // 3. RECIPE CARD RENDERING (from products.html)
+    // ----------------------------------------------------------------------
+
+    // Helper function to find recipe data
+    function findRecipe(id) {
+        return recipes.find(r => r.id === id);
+    }
+
+    // Renders all recipes for the 'Recipes' page
+    function renderAllRecipes() {
+      const grid = document.getElementById('recipes-grid');
+      if (!grid) return;
+
+      grid.innerHTML = recipes.map(recipe => `
+        <div class="card" data-recipe-id="${recipe.id}">
+          <img src="${recipe.image}" alt="${recipe.title}">
+          <h3>${recipe.title}</h3>
+          <p>${recipe.time} • ${recipe.serves}</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="view-recipe btn" data-id="${recipe.id}" style="background:var(--dark);color:#fff;border:none">View</button>
+            <button class="add-cart btn" data-id="${recipe.id}" data-title="${recipe.title}" style="background:var(--accent);color:#fff;border:none">Add to Cart</button>
+            <button class="add-fav btn" data-id="${recipe.id}" style="background:#fff;border:1px solid rgba(90,63,43,0.06)">Save</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ----------------------------------------------------------------------
+    // 4. CART & FAVORITES LOGIC (from index.html/products.html/cart.html)
+    // ----------------------------------------------------------------------
+
+    // Updates the cart count in the navbar
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('sr_cart') || '[]');
+      const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    // Adds a recipe to the cart
+    function addToCart(id, title) {
+      let cart = JSON.parse(localStorage.getItem('sr_cart') || '[]');
+      const existing = cart.find(item => item.id === id);
+
+      if (existing) {
+        existing.qty = (existing.qty || 1) + 1;
+      } else {
+        cart.push({ id, title, qty: 1 });
+      }
+
+      localStorage.setItem('sr_cart', JSON.stringify(cart));
+      updateCartCount();
+      alert(`${title} added to cart!`);
+    }
+
+    // Adds a recipe to favorites
+    function addToFavs(id) {
+      let favs = JSON.parse(localStorage.getItem('sr_favs') || '[]');
+
+      if (!favs.includes(id)) {
+        favs.push(id);
+        localStorage.setItem('sr_favs', JSON.stringify(favs));
+        alert('Recipe saved to favorites!');
+      } else {
+        alert('Recipe is already in favorites!');
+      }
+    }
+
+    // Renders cart items on the cart page
+    function renderCart() {
+      const items = JSON.parse(localStorage.getItem('sr_cart') || '[]');
+      const el = document.getElementById('cart-items');
+      if (!el) return;
+      el.innerHTML = '';
+      if (items.length === 0) el.innerHTML = '<div class="card">Cart is empty</div>';
+      else items.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `<div style="flex:1"><strong>${it.title}</strong><div style="color:var(--muted)">${it.qty || 1} pcs</div></div>`;
+        el.appendChild(div);
+      });
+    }
+
+    // Renders favorite recipes on the cart page
+    function renderFavs() {
+      const fav = JSON.parse(localStorage.getItem('sr_favs') || '[]');
+      const el = document.getElementById('fav-items');
+      if (!el) return;
+      el.innerHTML = '';
+      if (fav.length === 0) el.innerHTML = '<div class="card">No favorites yet</div>';
+      else fav.forEach(id => {
+        const recipe = findRecipe(id);
+        if (recipe) {
+          const div = document.createElement('div');
+          div.className = 'card fav-list-item';
+          div.innerHTML = `
+            <img src="${recipe.image}" alt="${recipe.title}" style="width:60px;height:60px;object-fit:cover;border-radius:6px">
+            <div style="flex:1">
+              <strong>${recipe.title}</strong>
+              <div style="color:var(--muted)">${recipe.time} • Serves ${recipe.serves}</div>
+            </div>
+            <button class="view-recipe btn" data-id="${id}" style="background:var(--dark);color:#fff;border:none">View</button>
+          `;
+          el.appendChild(div);
+        }
+      });
+    }
+    
+    // ----------------------------------------------------------------------
+    // 5. MODAL & EVENT DELEGATION
+    // ----------------------------------------------------------------------
+
+    // Populates and shows the recipe modal
+    function showRecipeModal(id) {
+      const recipe = findRecipe(id);
+      if (!recipe) return;
+
+      document.getElementById('modal-title').textContent = recipe.title;
+      document.getElementById('modal-image').src = recipe.image;
+      document.getElementById('modal-time').textContent = recipe.time;
+      document.getElementById('modal-serves').textContent = recipe.serves;
+
+      const ingredientsList = document.getElementById('modal-ingredients');
+      ingredientsList.innerHTML = recipe.ingredients.map(ing => `<li>${ing}</li>`).join('');
+
+      const stepsDiv = document.getElementById('modal-steps');
+      stepsDiv.innerHTML = recipe.steps.map((step, index) => `<p><strong>Step ${index + 1}:</strong> ${step}</p>`).join('');
+
+      // Update the Save button in the modal footer
+      const saveBtn = document.querySelector('#recipeModal .add-fav');
+      saveBtn.dataset.id = id;
+      saveBtn.onclick = () => addToFavs(id);
+
+      const recipeModal = new bootstrap.Modal(document.getElementById('recipeModal'));
+      recipeModal.show();
+    }
+
+    // Use event delegation for dynamically created buttons
+    document.addEventListener('click', function(event) {
+      // View Recipe button logic
+      if (event.target.classList.contains('view-recipe')) {
+        const id = event.target.dataset.id;
+        showRecipeModal(id);
+      }
+      
+      // Add to Cart button logic
+      if (event.target.classList.contains('add-cart')) {
+        const id = event.target.dataset.id;
+        const title = event.target.dataset.title;
+        addToCart(id, title);
+      }
+      
+      // Add to Favs button logic
+      if (event.target.classList.contains('add-fav') && event.target.textContent.includes('Save')) {
+        const id = event.target.dataset.id;
+        addToFavs(id);
+      }
+    });
+
+    // Checkout form (placeholder logic from cart.html)
+    document.getElementById('checkout-form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Order Placed Successfully! (Placeholder)');
+      localStorage.removeItem('sr_cart');
+      updateCartCount();
+      renderCart();
+    });
+
+    // Contact form (placeholder logic from contact.html)
+    document.getElementById('contact-send')?.addEventListener('click', function() {
+        alert('Message Sent Successfully! (Placeholder)');
+    });
+
+
+    // ----------------------------------------------------------------------
+    // 6. ADMIN PANEL SCRIPTS (from admine-panel.html)
+    // ----------------------------------------------------------------------
+    
+    // Admin panel init script (mostly for year)
+    function initAdminPanel() {
+      const yearEl = document.getElementById('year');
+      if(yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+    
+    // ----------------------------------------------------------------------
+    // 7. INITIALISATION
+    // ----------------------------------------------------------------------
+    
+    // Run on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize shared components
+      updateCartCount(); 
+      initAdminPanel();
+
+      // Determine initial page based on URL hash or default to home
+      const hash = window.location.hash.replace('#', '');
+      const initialPage = hash && document.getElementById(`${hash}-page`) ? `${hash}-page` : 'home-page';
+      
+      showPage(initialPage);
+      
+      // This is necessary to initialize the Bootstrap 4 carousel on the home page
+      // which is used alongside the B5 modal logic.
+      $('.carousel').carousel(); 
+    });
+    
+
+  </script>
+</body>
+</html>
